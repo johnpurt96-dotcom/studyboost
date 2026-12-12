@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="StudyBoost makes learning feel achievable. Explore interactive lessons, practice, and plan your next study session.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%234d5fe8'/%3E%3Cpath d='M9 10c5-2 8-1 11 2 3-3 6-4 11-2v20c-5-2-8-1-11 2-3-3-6-4-11-2z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M20 12v20' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <title>StudyBoost — Learning that moves you forward</title>
+  <style>
+    :root{--ink:#17213c;--muted:#75809a;--blue:#4457e8;--blue-dark:#3445ca;--purple:#8657e8;--line:#e9ebf3;--bg:#f7f8fc;--white:#fff;--green:#32a77a;--shadow:0 12px 35px #2635660d}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px "Avenir Next",Avenir,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .app{min-height:100vh}
+    .topbar{height:76px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.2%;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:10px;font:800 21px "Avenir Next",Avenir,"Segoe UI",sans-serif;letter-spacing:-.7px;color:var(--ink);cursor:pointer}
+    .logo{width:35px;height:35px;background:linear-gradient(140deg,#4d64f0,#8958e9);border-radius:11px;display:grid;place-items:center;color:#fff;box-shadow:0 5px 12px #5262dd45}
+    .logo svg{width:21px}
+    .mainnav{display:flex;align-items:center;gap:7px}
+    .navbtn{border:0;background:transparent;color:#727c94;padding:10px 13px;border-radius:10px;font-weight:600;transition:.2s}
+    .navbtn:hover,.navbtn.active{color:var(--blue);background:#eff1ff}
+    .topright{display:flex;align-items:center;gap:13px}
+    .streak{color:#7b8296;font-size:13px;font-weight:600;white-space:nowrap}
+    .avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#e8eaff;color:var(--blue);font-weight:700}
+    .mobile-menu{display:none;border:0;background:#f0f1f8;border-radius:10px;padding:8px;color:var(--ink)}
+    main{max-width:1180px;padding:40px 28px 80px;margin:auto}
+    .page{animation:appear .38s ease both}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--blue)}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;letter-spacing:-.7px}
+    h1{font-size:clamp(34px,4.2vw,52px);line-height:1.13;margin:13px 0}
+    h2{font-size:28px;margin-bottom:8px}
+    h3{font-size:18px;margin-bottom:9px}
+    .sub{color:var(--muted);line-height:1.65}
+    .hero{position:relative;overflow:hidden;border-radius:27px;background:linear-gradient(115deg,#3449d1 0%,#5969ec 51%,#8759df 100%);padding:51px 54px;color:#fff;min-height:338px;display:flex;align-items:center;box-shadow:0 18px 40px #4e5be12c}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff20}
+    .hero:before{width:410px;height:410px;right:60px;top:-225px}
+    .hero:after{width:330px;height:330px;right:99px;top:-186px}
+    .hero-copy{max-width:570px;position:relative;z-index:1}
+    .hero .eyebrow{color:#d9ddff}
+    .hero h1{max-width:510px;margin:12px 0;color:#fff}
+    .hero p{color:#e2e6ff;font-size:16px;line-height:1.65;max-width:470px;margin-bottom:25px}
+    .hero-art{position:absolute;right:7%;width:260px;height:230px;display:grid;place-items:center;animation:float 5s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-9px) rotate(1deg)}}
+    .orbit{position:absolute;width:210px;height:210px;border:1px dashed #ffffff70;border-radius:50%}
+    .book{width:130px;height:157px;background:#fff;border-radius:13px 16px 16px 13px;transform:rotate(8deg);box-shadow:12px 16px 0 #283ba9,0 23px 42px #1f2c834d;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--blue)}
+    .book-icon{font-size:43px;line-height:1}
+    .book strong{font:800 13px "Avenir Next",Avenir,"Segoe UI",sans-serif;margin-top:12px;letter-spacing:.7px}
+    .spark{position:absolute;color:#ffdc76;font-size:24px}.s1{top:25px;right:28px}.s2{bottom:25px;left:8px;font-size:17px}
+    .btn{border:0;border-radius:11px;padding:12px 18px;font-weight:700;transition:transform .18s,box-shadow .18s,background .18s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 16px #4557e533}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .hero .btn-primary{background:#fff;color:#4051d8;box-shadow:none}
+    .btn-soft{background:#f0f1ff;color:var(--blue)}
+    .btn-quiet{background:#f4f5f9;color:#626d86}
+    .btn-white{background:#fff;color:var(--blue)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:38px 0 17px}
+    .section-head h2{font-size:23px;margin:0 0 4px}
+    .section-head p{margin:0;color:var(--muted);font-size:14px}
+    .text-link{color:var(--blue);font-weight:700;border:0;background:none}
+    .grid{display:grid;gap:17px}
+    .stats{grid-template-columns:repeat(4,1fr);margin-top:22px}
+    .stat,.card,.course-card,.tool-card,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+    .stat{padding:18px 19px;display:flex;align-items:center;gap:13px}
+    .stat-icon,.course-icon,.tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-size:20px;flex-shrink:0}
+    .icon-blue{background:#eff1ff}.icon-purple{background:#f4edff}.icon-green{background:#eaf8f1}.icon-orange{background:#fff3e5}
+    .stat-num{font:800 22px "Avenir Next",Avenir,"Segoe UI",sans-serif}.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+    .courses{grid-template-columns:repeat(3,1fr)}
+    .course-card{padding:21px;cursor:pointer;transition:.22s;border:1px solid var(--line)}
+    .course-card:hover,.tool-card:hover{transform:translateY(-4px);border-color:#d6dafa;box-shadow:0 16px 30px #28356612}
+    .course-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .course-icon{font-size:22px}
+    .pill{font-size:11px;font-weight:700;background:#f2f3f8;color:#6d7690;padding:6px 9px;border-radius:99px}
+    .course-card h3{margin:0 0 7px}
+    .course-card p{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px;margin-bottom:16px}
+    .progress-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}
+    .track{height:7px;background:#eff0f5;border-radius:99px;overflow:hidden}
+    .track span{display:block;height:100%;background:linear-gradient(90deg,#4c62e9,#8959e6);border-radius:inherit;transition:width .5s}
+    .tool-grid{grid-template-columns:repeat(4,1fr)}
+    .tool-card{padding:20px;cursor:pointer;transition:.22s}
+    .tool-card .tool-icon{margin-bottom:14px}
+    .tool-card h3{font-size:16px;margin-bottom:6px}
+    .tool-card p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+    .page-title{margin-bottom:26px}
+    .page-title h1{font-size:35px;margin:8px 0}
+    .page-title p{color:var(--muted);margin:0}
+    .filterrow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+    .filter{padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:99px;color:#69748c;font-size:13px;font-weight:600}
+    .filter.active{background:#edf0ff;color:var(--blue);border-color:#dce1ff}
+    .academy-grid{grid-template-columns:repeat(3,1fr)}
+    .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px}
+    .lesson-main{padding:28px}
+    .lesson-aside{padding:22px;height:max-content}
+    .lesson-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin:10px 0 25px}
+    .lesson-body{border-top:1px solid var(--line);padding-top:22px;line-height:1.8}
+    .lesson-body h3{margin:19px 0 8px}
+    .lesson-visual{border-radius:16px;background:linear-gradient(135deg,#f0f2ff,#f7f1ff);min-height:155px;display:grid;place-items:center;margin:20px 0;font-size:52px}
+    .question{margin-top:24px;background:#f8f9fd;border:1px solid var(--line);border-radius:15px;padding:20px}
+    .question p{font-weight:700;margin-bottom:14px}
+    .answers{display:grid;gap:9px}
+    .answer{border:1px solid #e4e6ef;background:#fff;border-radius:10px;text-align:left;padding:11px 13px;color:#4f5a73;transition:.16s}
+    .answer:hover{border-color:#aab4f5;background:#f8f9ff}
+    .answer.correct{background:#eaf8f1;border-color:#76c7a2;color:#16784e}
+    .answer.incorrect{background:#fff0ef;border-color:#ee9e98;color:#a33d38}
+    .feedback{font-size:13px;margin:12px 0 0;font-weight:600;min-height:20px}
+    .lesson-list{list-style:none;padding:0;margin:18px 0}
+    .lesson-list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:#66718a;display:flex;justify-content:space-between}
+    .lesson-list li.current{color:var(--blue);font-weight:700}
+    .dashboard-grid{grid-template-columns:1.35fr .85fr}
+    .panel{padding:23px}
+    .panel h3{margin-bottom:18px}
+    .chart{height:157px;display:flex;align-items:end;justify-content:space-around;gap:12px;padding:8px 9px 0;border-bottom:1px solid var(--line)}
+    .bar-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;flex:1}
+    .bar{width:min(33px,75%);background:linear-gradient(180deg,#8c68ed,#5365e7);border-radius:7px 7px 2px 2px;transition:height .6s}
+    .bar-label{font-size:10px;color:var(--muted)}
+    .activity{display:flex;gap:12px;align-items:center;margin:17px 0}
+    .activity-icon{width:37px;height:37px;border-radius:11px;background:#eff1ff;display:grid;place-items:center}
+    .activity strong{font-size:13px;display:block}.activity small{color:var(--muted);font-size:11px}
+    .planner-add{display:flex;gap:9px;margin:20px 0}
+    .input{border:1px solid #e3e5ee;background:#fff;border-radius:10px;padding:11px 13px;outline:none;color:var(--ink);width:100%}
+    .input:focus,textarea:focus{border-color:#8895f1;box-shadow:0 0 0 3px #4b5de71b}
+    .planner-list{display:grid;gap:10px}
+    .plan-item{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:13px}
+    .plan-item input{accent-color:var(--blue);width:17px;height:17px}
+    .plan-item.done .plan-text{text-decoration:line-through;color:#9aa2b4}
+    .plan-text{flex:1;font-weight:600;font-size:14px}
+    .plan-tag{font-size:11px;color:var(--purple);background:#f4edff;padding:5px 8px;border-radius:8px}
+    .delete-task{border:0;background:none;color:#a3aabd;font-size:18px}
+    .flashcard-wrap{max-width:630px;margin:28px auto;text-align:center}
+    .flashcard{height:290px;perspective:1000px;cursor:pointer}
+    .flash-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s}
+    .flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+    .flash-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);background:#fff;border-radius:22px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:32px}
+    .flash-back{transform:rotateY(180deg);background:linear-gradient(135deg,#f7f8ff,#f6f0ff)}
+    .flash-face small{color:var(--muted);font-size:12px;margin-bottom:18px}
+    .flash-face strong{font:700 29px "Avenir Next",Avenir,"Segoe UI",sans-serif}
+    .flash-actions{display:flex;justify-content:center;align-items:center;gap:13px;margin:17px}
+    .flash-count{color:var(--muted);font-size:13px;min-width:50px}
+    .helper-note{border:1px solid #e4ddff;background:linear-gradient(120deg,#f9f7ff,#f1f2ff);border-radius:17px;padding:20px;display:flex;gap:14px;align-items:start;margin-bottom:21px}
+    .helper-note p{font-size:13px;color:#66718a;line-height:1.6;margin:4px 0 0}
+    .helper-chat{max-width:760px;margin:auto}
+    .chat-window{background:#fff;border:1px solid var(--line);border-radius:17px;min-height:260px;padding:22px;box-shadow:var(--shadow)}
+    .chat-bubble{max-width:85%;background:#f1f2ff;border-radius:4px 15px 15px 15px;padding:14px 16px;color:#5a6480;line-height:1.6;font-size:14px}
+    .chat-input{display:flex;gap:10px;margin-top:13px}
+    .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#202a47;color:#fff;padding:12px 18px;border-radius:11px;box-shadow:0 8px 26px #16204638;z-index:30;opacity:0;pointer-events:none;transition:.25s;font-size:13px}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .empty{text-align:center;padding:35px;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:23px 5%;display:flex;justify-content:space-between;color:#929bb0;font-size:12px;background:#fff}
+    @media(max-width:900px){.hero-art{right:1%;transform:scale(.82)}.courses,.academy-grid{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}.lesson-layout{grid-template-columns:1fr}.lesson-aside{display:none}.mainnav{gap:0}.navbtn{padding:9px}}
+    @media(max-width:680px){.topbar{height:66px;padding:0 17px}.mobile-menu{display:block}.mainnav{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 17px;box-shadow:var(--shadow);flex-wrap:wrap}.mainnav.open{display:flex}.navbtn{padding:10px 12px}.topright{gap:9px}.streak{display:none}main{padding:24px 16px 55px}.hero{padding:34px 26px;min-height:340px;align-items:flex-start}.hero-copy{max-width:100%}.hero h1{font-size:37px;max-width:400px}.hero p{max-width:390px}.hero-art{opacity:.22;right:-34px;bottom:-13px;top:auto;transform:scale(.82)}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px 12px;gap:9px}.stat-icon{width:37px;height:37px}.stat-num{font-size:18px}.courses,.academy-grid{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,1fr);gap:10px}.tool-card{padding:16px}.section-head{margin-top:30px}.dashboard-grid{grid-template-columns:1fr}.page-title h1{font-size:30px}.lesson-main{padding:20px}.lesson-main h1{font-size:29px}.planner-add{flex-wrap:wrap}.planner-add .input{flex:1 1 100%}.plan-tag{display:none}.flashcard{height:260px}.flash-face strong{font-size:24px}footer{padding:20px;gap:8px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" data-page="home" aria-label="StudyBoost home">
+        <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.6-.8 4.9-.3 7 1.4 2.1-1.7 4.4-2.2 7-1.4v12c-2.6-.8-4.9-.3-7 1.4-2.1-1.7-4.4-2.2-7-1.4v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v11.8" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        StudyBoost
+      </div>
+      <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <nav class="mainnav" id="mainnav" aria-label="Main navigation">
+        <button class="navbtn active" data-page="home">Home</button>
+        <button class="navbtn" data-page="academy">Academy</button>
+        <button class="navbtn" data-page="dashboard">My progress</button>
+        <button class="navbtn" data-page="planner">Planner</button>
+        <button class="navbtn" data-page="helper">Homework help</button>
+      </nav>
+      <div class="topright"><div class="streak">✨ <span id="streakCount">0</span> day streak</div><div class="avatar" title="Local demo profile">S</div></div>
+    </header>
+    <main id="content"></main>
+    <footer><span>© 2025 StudyBoost · Learning that moves you forward.</span><span>Progress is saved on this device. No account required.</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const lessons = [
+      {id:"g1math",grade:"Grade 1",subject:"Math",title:"Meet the number line",description:"Count, compare, and find your place on a number line.",icon:"🔢",color:"blue",time:"8 min",unit:"Numbers to 20",intro:"A number line helps us see how numbers are ordered. Each step to the right makes the number one bigger.",visual:"🔵　🔵　🔵　🔵　🔵",visualLabel:"A number line: 1 · 2 · 3 · 4 · 5",question:"What number comes right after 6?",answers:["5","7","8"],correct:1,explanation:"Count one step forward from 6 and you land on 7.",concept:"Counting forward",cards:[["What number comes after 8?","9"],["Which is greater: 4 or 7?","7"],["What is 5 + 2?","7"]]},
+      {id:"g3read",grade:"Grade 3",subject:"Reading",title:"Find the main idea",description:"Discover what a passage is mostly about using clues.",icon:"📚",color:"purple",time:"10 min",unit:"Reading comprehension",intro:"The main idea is what a passage is mostly about. Details support it with examples, facts, or descriptions.",visual:"📖",visualLabel:"Read the passage, then look for the big idea.",passage:"Maya planted three tomato seeds in a sunny pot. She watered them every morning. Soon, tiny green leaves appeared. By summer, the plants were tall and full of red tomatoes.",question:"What is the passage mostly about?",answers:["How to water every morning","Maya growing tomato plants","Why summer is sunny"],correct:1,explanation:"The details all describe Maya planting, caring for, and growing tomatoes.",concept:"Main idea & details",cards:[["What is a main idea?","What a passage is mostly about"],["What do supporting details do?","Give examples or facts about the main idea"],["Which helps find a main idea?","Looking for what most details have in common"]]},
+      {id:"satmath",grade:"SAT Prep",subject:"Math",title:"Linear equations, made clear",description:"Solve a two-step equation with confidence.",icon:"📐",color:"blue",time:"12 min",unit:"Algebra",intro:"To solve an equation, isolate the variable by undoing operations in reverse order. Whatever you do to one side, do to the other.",visual:"3x + 5 = 20",visualLabel:"Start by undoing addition, then multiplication.",question:"If 3x + 5 = 20, what is x?",answers:["3","5","15"],correct:1,explanation:"Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5.",concept:"Solving linear equations",cards:[["Solve: x + 7 = 12","x = 5"],["Solve: 4x = 28","x = 7"],["What is the first step for 2x + 3 = 11?","Subtract 3 from both sides"]]},
+      {id:"satread",grade:"SAT Prep",subject:"Reading",title:"Evidence-based reading",description:"Use precise textual evidence to support an inference.",icon:"📝",color:"purple",time:"12 min",unit:"Craft & evidence",intro:"Strong reading answers connect an inference to a specific detail. First identify what the author implies, then find the sentence that best supports it.",visual:"“The windows glowed long after the street grew quiet.”",visualLabel:"Pay attention to what the author suggests—not only what is stated.",passage:"Though the meeting had ended an hour earlier, the lights still shone in the small community library. A handwritten sign on the door promised, “Warm soup and a place to rest—come in.” Outside, the rain softened to a drizzle.",question:"Which inference is best supported by the passage?",answers:["The library welcomes people who need shelter.","The meeting will resume in an hour.","The library is closed during rainy weather."],correct:0,explanation:"The welcoming sign offering soup and a place to rest supports the idea that the library provides shelter.",concept:"Inference & evidence",cards:[["What makes an inference strong?","A reasonable conclusion supported by details"],["What is textual evidence?","A specific detail or quotation from a passage"],["Should an answer contradict the passage?","No—evidence must support it"]]}
+    ];
+    const initialTasks=[{text:"Complete a 10-minute math practice",tag:"Math",done:false},{text:"Review vocabulary flashcards",tag:"Reading",done:false}];
+    let state=loadState(),activeLesson=null,lessonAnswered=false,academyFilter="All";
+    function loadState(){try{return{progress:JSON.parse(localStorage.getItem("studyboost-progress")||"{}"),tasks:JSON.parse(localStorage.getItem("studyboost-tasks")||"null")||initialTasks,completed:JSON.parse(localStorage.getItem("studyboost-completed")||"[]")}}catch{return{progress:{},tasks:initialTasks,completed:[]}}}
+    function persist(){localStorage.setItem("studyboost-progress",JSON.stringify(state.progress));localStorage.setItem("studyboost-tasks",JSON.stringify(state.tasks));localStorage.setItem("studyboost-completed",JSON.stringify(state.completed))}
+    const $=s=>document.querySelector(s), content=$("#content");
+    const courses=()=>[...lessons,...Array.from({length:12},(_,i)=>i+1).filter(n=>!lessons.some(l=>l.grade===`Grade ${n}`)).map((n,i)=>({id:`grade${n}`,grade:`Grade ${n}`,subject:"Math & Reading",title:`Grade ${n} learning path`,description:"Build core skills with guided lessons, practice, and review.",icon:["✏️","🧩","📘","🧠","📊","🔎","📖","🧮","📝","🎓","🌟"][i%11],color:i%2?"purple":"blue",time:"Self-paced",unit:"Coming soon"}))];
+    function progressFor(id){return state.progress[id]||0}
+    function cardHtml(c){let progress=progressFor(c.id);return `<article class="course-card" data-lesson="${c.id}" tabindex="0" role="button" aria-label="Open ${esc(c.title)}"><div class="course-top"><span class="course-icon icon-${c.color}">${c.icon}</span><span class="pill">${esc(c.grade)}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><div class="progress-head"><span>${c.unit==="Coming soon"?"Course pathway":"Your progress"}</span><span>${progress}%</span></div><div class="track"><span style="width:${progress}%"></span></div></article>`}
+    function renderHome(){return `<section class="page"><div class="hero"><div class="hero-copy"><div class="eyebrow">A little progress adds up</div><h1>Make your next big thing happen.</h1><p>Clear lessons, useful practice, and a plan that works for you. Your learning journey starts right here.</p><button class="btn btn-primary" data-page="academy">Explore the academy &nbsp;→</button></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="book"><span class="book-icon">✎</span><strong>YOUR NEXT<br>CHAPTER</strong></div></div></div>
+      <div class="grid stats"><div class="stat"><span class="stat-icon icon-blue">📖</span><div><div class="stat-num">${Object.keys(state.progress).length}</div><div class="stat-label">Lessons started</div></div></div><div class="stat"><span class="stat-icon icon-purple">🎯</span><div><div class="stat-num">${state.completed.length}</div><div class="stat-label">Lessons completed</div></div></div><div class="stat"><span class="stat-icon icon-green">⚡</span><div><div class="stat-num">${$("#streakCount").textContent}</div><div class="stat-label">Day learning streak</div></div></div><div class="stat"><span class="stat-icon icon-orange">🗓️</span><div><div class="stat-num">${state.tasks.filter(t=>!t.done).length}</div><div class="stat-label">Plans to tackle</div></div></div></div>
+      <div class="section-head"><div><h2>Pick up where you left off</h2><p>Explore a lesson and make a little progress today.</p></div><button class="text-link" data-page="academy">View academy →</button></div><div class="grid courses">${lessons.map(cardHtml).join("")}</div>
+      <div class="section-head"><div><h2>Tools for your study flow</h2><p>Small, practical tools to make learning stick.</p></div></div><div class="grid tool-grid"><article class="tool-card" data-page="flashcards"><div class="tool-icon icon-purple">🃏</div><h3>Flashcards</h3><p>Quick review, one card at a time.</p></article><article class="tool-card" data-page="planner"><div class="tool-icon icon-blue">🗓️</div><h3>Study planner</h3><p>Make a plan that feels doable.</p></article><article class="tool-card" data-page="dashboard"><div class="tool-icon icon-green">📈</div><h3>Your progress</h3><p>See how far you've come.</p></article><article class="tool-card" data-page="helper"><div class="tool-icon icon-orange">💡</div><h3>Homework help</h3><p>Learn how to get guided support.</p></article></div></section>`}
+    function renderAcademy(){let list=courses().filter(c=>{if(academyFilter==="All")return true;if(academyFilter==="SAT Prep")return c.grade==="SAT Prep";const n=Number(c.grade.match(/\d+/)?.[0]);return academyFilter==="Elementary"?n>=1&&n<=5:academyFilter==="Middle school"?n>=6&&n<=8:academyFilter==="High school"?n>=9&&n<=12:false});return `<section class="page"><div class="page-title"><div class="eyebrow">Your learning space</div><h1>The Academy</h1><p>Find your next lesson, from foundational skills to SAT prep.</p></div><div class="filterrow">${["All","Elementary","Middle school","High school","SAT Prep"].map(x=>`<button class="filter ${academyFilter===x?"active":""}" data-filter="${x}">${x}</button>`).join("")}</div><div class="grid academy-grid">${list.map(cardHtml).join("")}</div></section>`}
+    function renderLesson(id){activeLesson=lessons.find(x=>x.id===id);if(!activeLesson)return `<section class="page"><div class="empty"><h2>This course is on its way</h2><p>More Grade 1–12 learning paths are coming soon. Try one of the sample lessons.</p><button class="btn btn-primary" data-page="academy">Browse sample lessons</button></div></section>`;
+      const l=activeLesson,answered=lessonAnswered;return `<section class="page"><button class="text-link" data-page="academy">← Back to academy</button><div class="lesson-layout" style="margin-top:15px"><article class="panel lesson-main"><div class="eyebrow">${esc(l.grade)} · ${esc(l.subject)}</div><h1>${esc(l.title)}</h1><div class="lesson-meta"><span>⏱ ${l.time}</span><span>·</span><span>${esc(l.unit)}</span></div><div class="lesson-body"><p>${esc(l.intro)}</p>${l.passage?`<blockquote style="margin:18px 0;padding:16px 20px;border-left:3px solid #727fe9;background:#f8f8ff;border-radius:0 12px 12px 0;color:#505a73;line-height:1.7">${esc(l.passage)}</blockquote>`:""}<div class="lesson-visual"><div style="text-align:center"><div>${l.visual}</div><div style="font-size:12px;color:#75809a;margin-top:10px">${esc(l.visualLabel)}</div></div></div><h3>Quick check</h3><p>Show what you know. Choose the best answer.</p><div class="question"><p>${esc(l.question)}</p><div class="answers">${l.answers.map((a,i)=>`<button class="answer ${answered&&i===l.correct?"correct":""}" data-answer="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join("")}</div><div class="feedback">${answered?`✓ ${esc(l.explanation)}`:""}</div></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px"><button class="btn btn-soft" data-page="flashcards">Review flashcards</button><button class="btn btn-primary" id="completeLesson">${state.completed.includes(l.id)?"Completed ✓":"Complete lesson"}</button></div></div></article><aside class="panel lesson-aside"><div class="eyebrow">In this lesson</div><h3 style="margin-top:9px">${esc(l.concept)}</h3><div class="track"><span style="width:${state.completed.includes(l.id)?100:progressFor(l.id)}%"></span></div><ul class="lesson-list"><li class="current"><span>● &nbsp;Learn the concept</span><span>5 min</span></li><li><span>○ &nbsp;Quick check</span><span>2 min</span></li><li><span>○ &nbsp;Review cards</span><span>3 min</span></li></ul><p style="font-size:12px;color:var(--muted);line-height:1.6">Your progress is saved only in this browser on this device.</p></aside></div></section>`}
+    function renderDashboard(){const done=state.completed.length,started=Object.keys(state.progress).length,vals=[18,32,28,46,38,61,done?74:45];return `<section class="page"><div class="page-title"><div class="eyebrow">One step at a time</div><h1>Your progress</h1><p>A snapshot of your learning on this device.</p></div><div class="grid stats" style="margin:0 0 20px"><div class="stat"><span class="stat-icon icon-blue">📖</span><div><div class="stat-num">${started}</div><div class="stat-label">Lessons explored</div></div></div><div class="stat"><span class="stat-icon icon-purple">🏆</span><div><div class="stat-num">${done}</div><div class="stat-label">Lessons completed</div></div></div><div class="stat"><span class="stat-icon icon-green">🗓️</span><div><div class="stat-num">${state.tasks.filter(t=>t.done).length}</div><div class="stat-label">Plans completed</div></div></div><div class="stat"><span class="stat-icon icon-orange">✨</span><div><div class="stat-num">${$("#streakCount").textContent}</div><div class="stat-label">Day streak</div></div></div></div><div class="grid dashboard-grid"><div class="panel"><h3>Learning activity <span style="font-size:12px;color:var(--muted);font:500 12px 'DM Sans';float:right">This week</span></h3><div class="chart">${vals.map((v,i)=>`<div class="bar-col"><div class="bar" style="height:${v}%"></div><div class="bar-label">${["M","T","W","T","F","S","S"][i]}</div></div>`).join("")}</div><p style="font-size:12px;color:var(--muted);margin:13px 0 0">Illustrative weekly activity. Lessons completed: ${done}.</p></div><div class="panel"><h3>Recent learning</h3>${lessons.filter(l=>progressFor(l.id)||state.completed.includes(l.id)).slice(0,3).map(l=>`<div class="activity"><span class="activity-icon">${l.icon}</span><div style="flex:1"><strong>${esc(l.title)}</strong><small>${state.completed.includes(l.id)?"Completed":"In progress"}</small></div><span style="font-size:12px;color:var(--blue)">${state.completed.includes(l.id)?"✓":progressFor(l.id)+"%"}</span></div>`).join("")||`<div class="empty" style="padding:18px">Your first lesson is waiting.<br><button class="text-link" data-page="academy" style="margin-top:10px">Explore the academy →</button></div>`}</div></div><div class="section-head"><div><h2>Learning paths</h2><p>Your progress updates as you explore lessons.</p></div></div><div class="grid courses">${lessons.map(cardHtml).join("")}</div></section>`}
+    function renderPlanner(){return `<section class="page"><div class="page-title"><div class="eyebrow">Make room for learning</div><h1>Study planner</h1><p>Build a simple plan for your next study session.</p></div><div class="panel" style="max-width:790px"><h3>Today's plan</h3><p class="sub" style="font-size:13px">Add a task, check it off when you're done. Your plan stays on this device.</p><form class="planner-add" id="taskForm"><input class="input" id="taskInput" placeholder="What would you like to study?" aria-label="New study task" required maxlength="100"><select class="input" id="taskTag" style="max-width:150px" aria-label="Task subject"><option>Study</option><option>Math</option><option>Reading</option><option>SAT Prep</option></select><button class="btn btn-primary">Add task</button></form><div class="planner-list">${state.tasks.length?state.tasks.map((t,i)=>`<div class="plan-item ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""} aria-label="Mark ${esc(t.text)} done"><span class="plan-text">${esc(t.text)}</span><span class="plan-tag">${esc(t.tag)}</span><button class="delete-task" data-delete="${i}" aria-label="Delete task">×</button></div>`).join(""):`<div class="empty">Your plan is clear. Add your first study task above.</div>`}</div></div></section>`}
+    let flashIndex=0,flashDeck=0;
+    function renderFlashcards(){const decks=lessons.filter(l=>l.cards);const l=decks[flashDeck%decks.length],pair=l.cards[flashIndex%l.cards.length];return `<section class="page"><div class="page-title" style="text-align:center"><div class="eyebrow">A quick review</div><h1>Flashcards</h1><p>Tap the card to reveal the answer. Keep it light, keep it moving.</p></div><div class="filterrow" style="justify-content:center">${decks.map((d,i)=>`<button class="filter ${i===flashDeck?"active":""}" data-deck="${i}">${esc(d.grade)} ${esc(d.subject)}</button>`).join("")}</div><div class="flashcard-wrap"><div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard. Tap to flip"><div class="flash-inner"><div class="flash-face"><small>QUESTION · ${esc(l.concept)}</small><strong>${esc(pair[0])}</strong><span style="position:absolute;bottom:20px;color:#939bb0;font-size:12px">Tap to reveal answer ↻</span></div><div class="flash-face flash-back"><small>ANSWER</small><strong>${esc(pair[1])}</strong><span style="position:absolute;bottom:20px;color:#939bb0;font-size:12px">Tap to see the question ↻</span></div></div></div><div class="flash-actions"><button class="btn btn-quiet" id="prevCard">← Previous</button><span class="flash-count">${flashIndex%l.cards.length+1} / ${l.cards.length}</span><button class="btn btn-primary" id="nextCard">Next card →</button></div><button class="text-link" id="shuffleDeck">↻ Start this deck over</button></div></section>`}
+    function renderHelper(){return `<section class="page"><div class="page-title"><div class="eyebrow">A thoughtful study companion</div><h1>Homework help</h1><p>Get unstuck by breaking a question into smaller steps.</p></div><div class="helper-chat"><div class="helper-note"><div class="tool-icon icon-purple" style="margin:0">✨</div><div><strong>AI connection not configured</strong><p>This is an interface preview, not a connected AI tutor. No question is sent or answered. To enable real AI help, connect a secure backend and AI provider; never put private API keys in this public site.</p></div></div><div class="chat-window"><div class="chat-bubble"><strong>Try a study strategy</strong><br>Read the question twice, underline what you know, and identify one small step you could try next. For worked examples, choose a lesson in the Academy.</div><div id="chatMessages"></div></div><form class="chat-input" id="helperForm"><textarea class="input" rows="2" placeholder="Write a question to prepare for a future tutor connection…" aria-label="Homework question"></textarea><button class="btn btn-primary" type="submit">Save note</button></form><p style="font-size:11px;color:var(--muted);margin:10px 3px">Your note is shown only in this page and is not sent or stored.</p></div></section>`}
+    function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function showToast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2400)}
+    function go(page){$("#mainnav").classList.remove("open");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const renderers={home:renderHome,academy:renderAcademy,dashboard:renderDashboard,planner:renderPlanner,flashcards:renderFlashcards,helper:renderHelper};content.innerHTML=page==="lesson"?renderLesson(activeLesson?.id):renderers[page]?.()||renderHome();content.dataset.currentPage=page;window.scrollTo({top:0,behavior:"smooth"})}
+    document.addEventListener("click",e=>{const page=e.target.closest("[data-page]");if(page){go(page.dataset.page);return}const filter=e.target.closest("[data-filter]");if(filter){academyFilter=filter.dataset.filter;go("academy");return}const lesson=e.target.closest("[data-lesson]");if(lesson){const course=lessons.find(x=>x.id===lesson.dataset.lesson);if(course){activeLesson=course;lessonAnswered=false;state.progress[course.id]=Math.max(progressFor(course.id),20);persist();go("lesson")}else{showToast("This learning path is coming soon.");}return}const answer=e.target.closest("[data-answer]");if(answer){if(!activeLesson)return;lessonAnswered=true;const correct=Number(answer.dataset.answer)===activeLesson.correct;state.progress[activeLesson.id]=Math.max(progressFor(activeLesson.id),correct?70:40);persist();go("lesson");if(!correct){setTimeout(()=>{const buttons=document.querySelectorAll(".answer");buttons[Number(answer.dataset.answer)]?.classList.add("incorrect");},0)}return}const deck=e.target.closest("[data-deck]");if(deck){flashDeck=Number(deck.dataset.deck);flashIndex=0;go("flashcards");return}if(e.target.closest("#flashcard")){$("#flashcard").classList.toggle("flipped");return}if(e.target.closest("#nextCard")){flashIndex++;go("flashcards");return}if(e.target.closest("#prevCard")){flashIndex=Math.max(0,flashIndex-1);go("flashcards");return}if(e.target.closest("#shuffleDeck")){flashIndex=0;go("flashcards");return}const task=e.target.closest("[data-task]");if(task){state.tasks[Number(task.dataset.task)].done=task.checked;persist();go("planner");return}const del=e.target.closest("[data-delete]");if(del){state.tasks.splice(Number(del.dataset.delete),1);persist();go("planner");return}if(e.target.closest("#completeLesson")){if(!activeLesson)return;if(!state.completed.includes(activeLesson.id))state.completed.push(activeLesson.id);state.progress[activeLesson.id]=100;persist();showToast("Lesson completed — nice work!");go("lesson");return}});
+    document.addEventListener("submit",e=>{if(e.target.id==="taskForm"){e.preventDefault();const input=$("#taskInput"),text=input.value.trim();if(!text)return;state.tasks.push({text,tag:$("#taskTag").value,done:false});persist();go("planner");showToast("Study task added.");}if(e.target.id==="helperForm"){e.preventDefault();const input=e.target.querySelector("textarea"),text=input.value.trim();if(text){$("#chatMessages").innerHTML=`<div class="chat-bubble" style="margin:15px 0 0 auto;background:#eef0ff;color:#4f5da0">${esc(text)}</div><div class="chat-bubble" style="margin-top:10px;font-size:12px">Note displayed locally only. No AI response was generated.</div>`;input.value="";}}});
+    document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-lesson]")){e.preventDefault();e.target.click()}if((e.key==="Enter"||e.key===" ")&&e.target.id==="flashcard"){e.preventDefault();e.target.classList.toggle("flipped")}});
+    $("#menuToggle").addEventListener("click",()=>$("#mainnav").classList.toggle("open"));
+    function getStreak(){try{const today=new Date().toISOString().slice(0,10),last=localStorage.getItem("studyboost-last-visit"),count=Number(localStorage.getItem("studyboost-streak")||0);if(last===today)return count;const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),next=last===yesterday?count+1:1;localStorage.setItem("studyboost-last-visit",today);localStorage.setItem("studyboost-streak",String(next));return next}catch{return 0}}
+    $("#streakCount").textContent=getStreak();go("home");
+  </script>
+</body>
+</html>
